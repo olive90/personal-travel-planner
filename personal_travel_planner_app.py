@@ -251,4 +251,4 @@ with gr.Blocks() as demo:
     
     submit_btn.click(on_submit, inputs=[destination, origin, departure_date, return_date, preferences], outputs=output)
 
-demo.launch()
+demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT", 7860)))
