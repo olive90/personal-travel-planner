@@ -231,7 +231,7 @@ def trip_planner(destination, origin, departure_date, return_date, preferences):
 
 
 with gr.Blocks() as demo:
-    gr.Markdown("# Atlas: Your Personal Travel Itinerary Planner")
+    gr.Markdown("# Personal Travel Planner")
     gr.Markdown("Plan your perfect trip with ease! Enter your travel details below, and let our AI-powered planner find the best flights and hotels for you.")
     
     with gr.Row():
@@ -239,16 +239,19 @@ with gr.Blocks() as demo:
         origin = gr.Textbox(label="Origin", placeholder="Enter your departure city (e.g., New York)")
 
     with gr.Row():
-        departure_date = gr.Textbox(label="Departure Date", placeholder="Enter your departure date (e.g., 2024-10-01)")
-        return_date = gr.Textbox(label="Return Date", placeholder="Enter your return date (e.g., 2024-10-10)")
+        departure_date = gr.DateTime(label="Departure Date", include_time=False, type="string")
+        return_date = gr.DateTime(label="Return Date", include_time=False, type="string")
 
     preferences = gr.Textbox(label="Preferences", placeholder="Enter any preferences (e.g., budget airlines, 4-star hotels)")
     submit_btn = gr.Button("Plan My Trip!")
     output = gr.Markdown(label="Your Itinerary")
 
     def on_submit(destination, origin, departure_date, return_date, preferences):
-        return trip_planner(destination, origin, departure_date, return_date, preferences)
+        yield "Planning your trip..."
+        result = trip_planner(destination, origin, departure_date, return_date, preferences)
+        yield result
     
-    submit_btn.click(on_submit, inputs=[destination, origin, departure_date, return_date, preferences], outputs=output)
+    submit_btn.click(on_submit, inputs=[destination, origin, departure_date, return_date, preferences], outputs=output, show_progress="full")
 
 demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT", 7860)))
+# demo.launch()
