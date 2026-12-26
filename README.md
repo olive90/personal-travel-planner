@@ -8,4 +8,4 @@
 
 Live URL: [Personal Travel Planner](https://personal-travel-planner-sw5e.onrender.com/)
 
-```May take several minutes to respond because of the free deployment cost.```
+```May take several minutes to respond because of the free deployment feature.```
